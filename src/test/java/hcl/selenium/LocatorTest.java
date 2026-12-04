@@ -23,24 +23,24 @@ class LocatorTest extends BaseTest {
         WebElement firstInformationField = driver.findElement(By.className("information"));
 
         assertEquals("Employee Registration", heading.getText());
-        assertEquals("fname", firstName.getDomAttribute("name"));
+        assertEquals("fname", firstName.getAttribute("name"));
         assertEquals("Doe", lastName.getDomProperty("value"));
-        assertEquals("email", email.getDomAttribute("id"));
-        assertEquals("female", female.getDomAttribute("value"));
-        assertEquals("country", country.getDomAttribute("id"));
-        assertEquals("terms", terms.getDomAttribute("id"));
-        assertEquals("https://www.selenium.dev", documentation.getDomAttribute("href"));
+        assertEquals("email", email.getAttribute("id"));
+        assertEquals("female", female.getAttribute("value"));
+        assertEquals("country", country.getAttribute("id"));
+        assertEquals("terms", terms.getAttribute("id"));
+        assertEquals("https://www.selenium.dev/", documentation.getAttribute("href"));
         assertEquals(documentation, partialDocumentation);
         assertEquals(heading, headingByTag);
-        assertEquals("fname", firstInformationField.getDomAttribute("id"));
+        assertEquals("fname", firstInformationField.getAttribute("id"));
 
         var informationFields = driver.findElements(By.className("information"));
         assertEquals(2, informationFields.size());
         // findElement returns only the first match; findElements returns the complete matching list.
-        assertEquals("fname", informationFields.get(0).getDomAttribute("id"));
+        assertEquals("fname", informationFields.get(0).getAttribute("id"));
 
         WebElement relativeEmail = driver.findElement(
                 RelativeLocator.with(By.tagName("input")).below(lastName));
-        assertEquals("email", relativeEmail.getDomAttribute("id"));
+        assertEquals("email", relativeEmail.getAttribute("id"));
     }
 }
