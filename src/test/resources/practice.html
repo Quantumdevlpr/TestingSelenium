@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selenium Practice Form</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; max-width: 640px; }
+  label { display: inline-block; min-width: 110px; }
+  .information { padding: 6px; border: 1px solid #888; }
+  .row { margin: 10px 0; }
+  #result { display: none; margin-top: 14px; padding: 8px; background: #e6f4ea; }
+  button:disabled { opacity: .5; }
+</style>
+</head>
+<body>
+<h1 id="title">Employee Registration</h1>
+
+<form id="regForm" onsubmit="return false;">
+  <div class="row">
+    <label for="fname">First name</label>
+    <input class="information" type="text" id="fname" name="fname" placeholder="First name">
+  </div>
+  <div class="row">
+    <label for="lname">Last name</label>
+    <input class="information" type="text" id="lname" name="lname" value="Doe">
+  </div>
+  <div class="row">
+    <label for="email" id="lbl-email">Email</label>
+    <input type="email" id="email" name="email" placeholder="name@example.com">
+  </div>
+
+  <div class="row">
+    <label>Gender</label>
+    <input type="radio" id="male" name="gender" value="male"> Male
+    <input type="radio" id="female" name="gender" value="female"> Female
+    <input type="radio" id="other" name="gender" value="other"> Other
+  </div>
+
+  <div class="row">
+    <label>Interests</label>
+    <input type="checkbox" id="chk-java" name="interest" value="java" checked> Java
+    <input type="checkbox" id="chk-selenium" name="interest" value="selenium"> Selenium
+    <input type="checkbox" id="chk-sql" name="interest" value="sql"> SQL
+  </div>
+
+  <div class="row">
+    <label for="country">Country</label>
+    <select id="country" name="country">
+      <option value="">-- Select --</option>
+      <option value="IN">India</option>
+      <option value="US">United States</option>
+      <option value="UK">United Kingdom</option>
+      <option value="DE">Germany</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="skills">Skills</label>
+    <select id="skills" name="skills" multiple size="4">
+      <option value="java">Java</option>
+      <option value="sel">Selenium</option>
+      <option value="sql">SQL</option>
+      <option value="git">Git</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <input type="checkbox" id="terms" name="terms" value="yes">
+    <label for="terms" style="min-width:0">I accept the terms</label>
+  </div>
+
+  <div class="row">
+    <button type="button" id="submitBtn" disabled>Register</button>
+  </div>
+</form>
+
+<div id="result"></div>
+
+<hr>
+<div id="loadArea">
+  <button type="button" id="loadBtn">Load Message</button>
+  <!-- The paragraph with id="message" is added by JavaScript 3 seconds after the click -->
+</div>
+
+<p>To know more about Selenium, visit the
+  <a id="docLink" href="https://www.selenium.dev">Selenium Official Page</a></p>
+
+<script>
+  document.getElementById('terms').addEventListener('change', function () {
+    document.getElementById('submitBtn').disabled = !this.checked;
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', function () {
+    var first = document.getElementById('fname').value;
+    var last = document.getElementById('lname').value;
+    var result = document.getElementById('result');
+    result.textContent = 'Welcome, ' + first + ' ' + last + '!';
+    result.style.display = 'block';
+  });
+
+  document.getElementById('loadBtn').addEventListener('click', function () {
+    var old = document.getElementById('message');
+    if (old) { old.remove(); }
+    setTimeout(function () {
+      var p = document.createElement('p');
+      p.id = 'message';
+      p.textContent = 'Data loaded successfully';
+      document.getElementById('loadArea').appendChild(p);
+    }, 3000);
+  });
+</script>
+</body>
+</html>
